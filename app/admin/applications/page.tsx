@@ -14,11 +14,12 @@ export default async function AdminApplicationsPage() {
   return (
     <AdminShell role={user.role} title="Заявки" subtitle="Новые заявки попадают сюда сразу после отправки формы. Менеджеру доступна только необходимая информация.">
       <div className="grid gap-6">
-        <DataTable headers={['Имя', 'Телефон', 'Услуга', 'Комментарий', 'Дата и время', 'Статус']}>
+        <DataTable headers={['ФИО', 'Телефон', 'Адрес выезда', 'Услуга', 'Комментарий', 'Дата и время', 'Статус']}>
           {applications.map((item) => (
             <tr key={item.id}>
               <td className="px-5 py-4 font-medium text-ink">{item.name}</td>
               <td className="px-5 py-4 text-muted">{canViewFullPhone(user) ? item.phone : maskPhone(item.phone)}</td>
+              <td className="max-w-xs px-5 py-4 text-muted">{item.address || '—'}</td>
               <td className="px-5 py-4 text-muted">{item.serviceNameSnapshot}</td>
               <td className="max-w-xs px-5 py-4 text-muted">{item.comment || '—'}</td>
               <td className="px-5 py-4 text-muted">{new Date(item.createdAt).toLocaleString('ru-RU')}</td>

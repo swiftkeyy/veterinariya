@@ -5,6 +5,7 @@ import { getClientIp, getUserAgent, jsonError } from '@/lib/security';
 import { hashIp } from '@/lib/crypto';
 import { logSuspiciousActivity } from '@/lib/audit';
 import { rateLimit } from '@/lib/rate-limit';
+import { sendTelegramNewApplication } from '@/lib/telegram';
 
 async function verifyTurnstile(token?: string) {
   if (!process.env.TURNSTILE_SECRET_KEY) return true;
@@ -44,10 +45,11 @@ export async function POST(request: NextRequest) {
     ? await db.service.findFirst({ where: { id: parsed.data.serviceId, isActive: true } })
     : null;
 
-  await db.application.create({
+  const application = await db.application.create({
     data: {
       name: parsed.data.name,
       phone: parsed.data.phone,
+      address: parsed.data.address,
       comment: parsed.data.comment || null,
       consentAt: new Date(),
       serviceId: service?.id,
@@ -55,6 +57,16 @@ export async function POST(request: NextRequest) {
       ipHash: hashIp(ip),
       userAgent: getUserAgent(request)
     }
+  });
+
+  await sendTelegramNewApplication({
+    id: application.id,
+    name: application.name,
+    phone: application.phone,
+    address: application.address,
+    serviceName: application.serviceNameSnapshot,
+    comment: application.comment,
+    createdAt: application.createdAt
   });
 
   return NextResponse.json({ success: true, message: 'Заявка принята. Перезвоним в течение 5 минут.' });

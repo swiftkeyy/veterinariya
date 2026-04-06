@@ -6,16 +6,17 @@ const config: Config = {
   theme: {
     extend: {
       colors: {
-        background: '#f7faf9',
-        ink: '#0f1720',
-        muted: '#5a6b76',
-        line: '#dbe5e2',
+        background: '#f5fbfb',
+        ink: '#0a1720',
+        muted: '#5d6c77',
+        line: '#dbe8e7',
         brand: {
-          50: '#effaf7',
-          100: '#d7f3eb',
-          500: '#23a17e',
-          600: '#1a8567',
-          700: '#13644e'
+          50: '#eefaf5',
+          100: '#daf5eb',
+          200: '#b8ead9',
+          500: '#1f9d74',
+          600: '#187d5c',
+          700: '#125e46'
         },
         trust: {
           500: '#4a83ff',
@@ -28,9 +29,6 @@ const config: Config = {
       boxShadow: {
         soft: '0 20px 60px rgba(15, 23, 32, 0.08)',
         card: '0 12px 30px rgba(15, 23, 32, 0.06)'
-      },
-      borderRadius: {
-        xl2: '1.25rem'
       }
     }
   },
